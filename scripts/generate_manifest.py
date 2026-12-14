@@ -11,7 +11,7 @@ from urllib.error import HTTPError
 
 
 def generate_manifest():
-    return    [{
+    return [{
         "guid": "2792BCF5-FF66-4CA2-A7F3-00B84563F69E",
         "name": "TMDbPlus",
         "description": "jellyfin电影元数据插件，使用TheMovieDb（TMDB）获取电影与剧集元数据。",
@@ -22,15 +22,17 @@ def generate_manifest():
         "versions": []
     }]
 
+
 def generate_version(filepath, version, changelog):
     return {
         'version': f"{version}.0",
         'changelog': changelog,
-        'targetAbi': '10.11.0.0',
+        'targetAbi': '12.0.0.0',
         'sourceUrl': f'https://github.com/cxfksword/jellyfin-plugin-tmdbplus/releases/download/v{version}/tmdbplus_{version}.0.zip',
         'checksum': md5sum(filepath),
         'timestamp': datetime.now().strftime('%Y-%m-%dT%H:%M:%S')
     }
+
 
 def md5sum(filename):
     with open(filename, 'rb') as f:
@@ -42,7 +44,7 @@ def main():
     tag = sys.argv[2]
     version = tag.lstrip('v')
     filepath = os.path.join(os.getcwd(), filename)
-    result = subprocess.run(['git', 'tag','-l','--format=%(contents)', tag, '-l'], stdout=subprocess.PIPE)
+    result = subprocess.run(['git', 'tag', '-l', '--format=%(contents)', tag, '-l'], stdout=subprocess.PIPE)
     changelog = result.stdout.decode('utf-8').strip()
 
     # 解析旧 manifest
@@ -62,7 +64,7 @@ def main():
     with open('manifest.json', 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False)
 
-    # # 国内加速
+    # 国内加速
     cn_domain = 'https://ghfast.top/'
     if 'CN_DOMAIN' in os.environ and os.environ["CN_DOMAIN"]:
         cn_domain = os.environ["CN_DOMAIN"]
