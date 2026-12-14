@@ -25,10 +25,10 @@ def generate_manifest():
 
 def generate_version(filepath, version, changelog):
     return {
-        'version': f"{version}.0",
+        'version': version,
         'changelog': changelog,
         'targetAbi': '12.0.0.0',
-        'sourceUrl': f'https://github.com/cxfksword/jellyfin-plugin-tmdbplus/releases/download/v{version}/tmdbplus_{version}.0.zip',
+        'sourceUrl': f'https://github.com/cxfksword/jellyfin-plugin-tmdbplus/releases/download/v{version}/tmdbplus_{version}.zip',
         'checksum': md5sum(filepath),
         'timestamp': datetime.now().strftime('%Y-%m-%dT%H:%M:%S')
     }
@@ -58,7 +58,7 @@ def main():
             raise
 
     # 追加新版本/覆盖旧版本
-    manifest[0]['versions'] = list(filter(lambda x: x['version'] != f"{version}.0", manifest[0]['versions']))
+    manifest[0]['versions'] = list(filter(lambda x: x['version'] != version, manifest[0]['versions']))
     manifest[0]['versions'].insert(0, generate_version(filepath, version, changelog))
 
     with open('manifest.json', 'w', encoding='utf-8') as f:
