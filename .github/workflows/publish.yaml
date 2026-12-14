@@ -35,7 +35,6 @@ jobs:
         id: vars
         run: |
           VERSION=$(echo "${GITHUB_REF#refs/*/}" | sed s/^v//)
-          VERSION="$VERSION.0"
           CHANGE_LOG=$(git tag -l '--format=%(contents)' ${{ github.ref_name }})
           echo "VERSION=${VERSION}" >> $GITHUB_OUTPUT
           {
