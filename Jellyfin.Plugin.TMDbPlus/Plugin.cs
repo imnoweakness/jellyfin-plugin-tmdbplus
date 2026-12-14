@@ -21,12 +21,12 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     /// </summary>
     public const string PluginName = "TMDbPlus";
 
-
     private readonly IServerApplicationHost _appHost;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Plugin"/> class.
     /// </summary>
+    /// <param name="appHost">Instance of the <see cref="IServerApplicationHost"/> interface.</param>
     /// <param name="applicationPaths">Instance of the <see cref="IApplicationPaths"/> interface.</param>
     /// <param name="xmlSerializer">Instance of the <see cref="IXmlSerializer"/> interface.</param>
     public Plugin(IServerApplicationHost appHost, IApplicationPaths applicationPaths, IXmlSerializer xmlSerializer)
@@ -60,11 +60,20 @@ public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
         };
     }
 
+    /// <summary>
+    /// Gets the local API base URL.
+    /// </summary>
+    /// <returns>The local API base URL.</returns>
     public string GetLocalApiBaseUrl()
     {
         return this._appHost.GetLocalApiUrl("127.0.0.1", "http");
     }
 
+    /// <summary>
+    /// Gets the API base URL for the given HTTP request.
+    /// </summary>
+    /// <param name="request">The HTTP request.</param>
+    /// <returns>The API base URL.</returns>
     public string GetApiBaseUrl(HttpRequest request)
     {
         int? requestPort = request.Host.Port;
