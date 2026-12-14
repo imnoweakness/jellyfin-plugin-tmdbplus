@@ -1,6 +1,6 @@
 # jellyfin-plugin-tmdbplus
 
-[![release](https://img.shields.io/github/v/release/cxfksword/jellyfin-plugin-tmdbplus)](https://github.com/cxfksword/jellyfin-plugin-tmdbplus/releases)
+[![release](https://img.shields.io/github/v/release/imnoweakness/jellyfin-plugin-tmdbplus)](https://github.com/cxfksword/jellyfin-plugin-tmdbplus/releases)
 [![platform](https://img.shields.io/badge/jellyfin-12.x-lightgrey?logo=jellyfin)](https://github.com/cxfksword/jellyfin-plugin-tmdbplus/releases)
 [![license](https://img.shields.io/github/license/cxfksword/jellyfin-plugin-tmdbplus)](https://github.com/cxfksword/jellyfin-plugin-tmdbplus/main/LICENSE) 
 
